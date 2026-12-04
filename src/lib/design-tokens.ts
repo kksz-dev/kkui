@@ -31,12 +31,12 @@ export interface DesignTokens {
 }
 
 export const DEFAULT_TOKENS: DesignTokens = {
-  radius: 6,
+  radius: 4,
   controlHeight: 32,
   fontSize: 14,
   // identical to --kk-font-family in index.css (applied inline on load, so any drift would win over the stylesheet)
   fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "IBM Plex Sans Thai", "Noto Sans Thai", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    '"IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
   motionScale: 1,
   shadowScale: 1,
   spacing: 8,
@@ -64,7 +64,7 @@ export const THEME_PRESETS: ThemePreset[] = [
   {
     key: "kkui",
     label: "KKUI Default",
-    description: "Compact enterprise density, 6px radius, system type.",
+    description: "Square corners (4px), compact controls, liquid glass surfaces, IBM Plex Sans Thai.",
     primary: "#1677ff",
     tokens: { ...DEFAULT_TOKENS },
   },
@@ -183,6 +183,10 @@ function applyStatusColor(root: HTMLElement, name: "success" | "warning" | "erro
   root.style.setProperty(`--kk-${name}-border`, isDark ? t.darkPrimaryBorder : t.primaryBorder);
 }
 
+function clearStatusColor(root: HTMLElement, name: string) {
+  for (const x of ["", "-hover", "-active", "-bg", "-border"]) root.style.removeProperty(`--kk-${name}${x}`);
+}
+
 const SHADOW_BASE = {
   shadow: [0.08, 0.12, 0.05],
   secondary: [0.08, 0.12, 0.05],
@@ -190,20 +194,24 @@ const SHADOW_BASE = {
 } as const;
 
 /** Write the overrides onto :root. Values equal to the default are removed. */
-export function applyDesignTokens(tokens: DesignTokens, isDark = false) {
+export function applyDesignTokens(tokens: DesignTokens, isDark = false, lookOwnsColour = false) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+  // a `look-*` class owns radius, shadow and typeface: write nothing that would beat its stylesheet
+  const LOOK_OWNED = /^--kk-(radius|font-family|shadow)/;
   const set = (name: string, value: string | null) => {
-    if (value === null) root.style.removeProperty(name);
+    if (value === null || (lookOwnsColour && LOOK_OWNED.test(name))) root.style.removeProperty(name);
     else root.style.setProperty(name, value);
   };
 
   // shape
   const r = tokens.radius;
-  set("--kk-radius-xs", `${Math.max(0, Math.round(r * 0.34))}px`);
-  set("--kk-radius-sm", `${Math.max(0, Math.round(r * 0.67))}px`);
+  set("--kk-radius-xs", `${Math.max(0, Math.round(r * 0.5))}px`);
+  set("--kk-radius-sm", `${Math.max(0, Math.round(r * 0.75))}px`);
   set("--kk-radius", `${r}px`);
-  set("--kk-radius-lg", `${Math.round(r * 1.34)}px`);
+  set("--kk-radius-lg", `${Math.round(r * 1.5)}px`);
+  set("--kk-radius-xl", `${Math.round(r * 1.5)}px`);
+  set("--kk-radius-2xl", `${Math.round(r * 2)}px`);
 
   const h = tokens.controlHeight;
   set("--kk-control-height-xs", `${Math.round(h * 0.5)}px`);
@@ -237,24 +245,33 @@ export function applyDesignTokens(tokens: DesignTokens, isDark = false) {
   set("--kk-motion-mid", `${(0.2 * m).toFixed(3)}s`);
   set("--kk-motion-slow", `${(0.3 * m).toFixed(3)}s`);
 
-  // shadows
+  // shadows: the stylesheet already has light and dark values, so only write when the scale moves them.
+  // (Writing the light shadow unconditionally used to override the dark theme's shadow.)
   const k = tokens.shadowScale;
-  const a = (base: number) => (base * k).toFixed(3);
-  set(
-    "--kk-shadow",
-    `0 6px 16px 0 rgba(0,0,0,${a(SHADOW_BASE.shadow[0])}), 0 3px 6px -4px rgba(0,0,0,${a(SHADOW_BASE.shadow[1])}), 0 9px 28px 8px rgba(0,0,0,${a(SHADOW_BASE.shadow[2])})`,
-  );
-  set(
-    "--kk-shadow-secondary",
-    `0 6px 16px 0 rgba(0,0,0,${a(SHADOW_BASE.secondary[0])}), 0 3px 6px -4px rgba(0,0,0,${a(SHADOW_BASE.secondary[1])})`,
-  );
-  set("--kk-shadow-tertiary", `0 1px 2px 0 rgba(0,0,0,${a(SHADOW_BASE.tertiary[0])}), 0 1px 6px -1px rgba(0,0,0,${a(SHADOW_BASE.tertiary[1])})`);
+  if (k === 1) {
+    set("--kk-shadow", null);
+    set("--kk-shadow-secondary", null);
+    set("--kk-shadow-tertiary", null);
+  } else {
+    const d = isDark ? 4 : 1;
+    const a = (base: number) => (base * d * k).toFixed(3);
+    set(
+      "--kk-shadow",
+      `0 6px 16px 0 rgba(0,0,0,${a(SHADOW_BASE.shadow[0])}), 0 3px 6px -4px rgba(0,0,0,${a(SHADOW_BASE.shadow[1])}), 0 9px 28px 8px rgba(0,0,0,${a(SHADOW_BASE.shadow[2])})`,
+    );
+    set(
+      "--kk-shadow-secondary",
+      `0 6px 16px 0 rgba(0,0,0,${a(SHADOW_BASE.secondary[0])}), 0 3px 6px -4px rgba(0,0,0,${a(SHADOW_BASE.secondary[1])})`,
+    );
+    set("--kk-shadow-tertiary", `0 1px 2px 0 rgba(0,0,0,${a(SHADOW_BASE.tertiary[0])}), 0 1px 6px -1px rgba(0,0,0,${a(SHADOW_BASE.tertiary[1])})`);
+  }
 
   // semantic colours
-  applyStatusColor(root, "success", tokens.success, isDark);
-  applyStatusColor(root, "warning", tokens.warning, isDark);
-  applyStatusColor(root, "error", tokens.error, isDark);
-  applyStatusColor(root, "info", tokens.info, isDark);
+  for (const name of ["success", "warning", "error", "info"] as const) {
+    // untouched colours stay with the stylesheet (it has hand-tuned dark values); a look owns them too
+    if (lookOwnsColour || tokens[name] === DEFAULT_TOKENS[name]) clearStatusColor(root, name);
+    else applyStatusColor(root, name, tokens[name], isDark);
+  }
 }
 
 /** The CSS the editor offers for copying. */
