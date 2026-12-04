@@ -45,7 +45,7 @@ export const DEFAULT_TOKENS: DesignTokens = {
   success: "#52c41a",
   warning: "#faad14",
   error: "#ff4d4f",
-  info: "#1677ff",
+  info: "#146ae6",
 };
 
 export interface ThemePreset {
@@ -65,7 +65,7 @@ export const THEME_PRESETS: ThemePreset[] = [
     key: "kkui",
     label: "KKUI Default",
     description: "Square corners (4px), compact controls, liquid glass surfaces, IBM Plex Sans Thai.",
-    primary: "#1677ff",
+    primary: "#146ae6",
     tokens: { ...DEFAULT_TOKENS },
   },
   {

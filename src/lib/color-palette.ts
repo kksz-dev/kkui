@@ -9,7 +9,7 @@ export interface ColorPreset {
 }
 
 export const PRESET_COLORS: ColorPreset[] = [
-  { name: { th: "Daybreak Blue (มาตรฐาน)", en: "Daybreak Blue (Default)" }, hex: "#1677ff" },
+  { name: { th: "Daybreak Blue (มาตรฐาน)", en: "Daybreak Blue (Default)" }, hex: "#146ae6" },
   { name: { th: "Geek Blue", en: "Geek Blue" }, hex: "#2f54eb" },
   { name: { th: "Golden Purple", en: "Golden Purple" }, hex: "#722ed1" },
   { name: { th: "Magenta", en: "Magenta" }, hex: "#eb2f96" },

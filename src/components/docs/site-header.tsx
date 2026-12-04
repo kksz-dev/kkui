@@ -23,7 +23,7 @@ export function SiteHeader({ onMenu }: { onMenu?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <header data-slot="site-header" className="sticky top-0 z-40 h-14 border-b border-border-secondary bg-bg-container/85 backdrop-blur">
-      <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-4 lg:px-6">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center gap-2 px-3 sm:gap-4 sm:px-4 lg:px-6">
         {onMenu && (
           <Button type="text" aria-label={l(ui.menu)} onClick={onMenu} icon={<Menu />} className="lg:hidden" />
         )}
@@ -57,7 +57,7 @@ export function SiteHeader({ onMenu }: { onMenu?: () => void }) {
         <div className="ml-auto flex items-center gap-1 md:ml-2">
           <Button type="text" aria-label="Search" onClick={() => setOpen(true)} icon={<Search />} className="md:hidden" />
           <Button type="text" aria-label={l(ui.toggleLang)} title={l(ui.toggleLang)} onClick={toggleLang} icon={<Languages />}>
-            {lang === "th" ? "TH" : "EN"}
+            <span className="max-sm:hidden">{lang === "th" ? "TH" : "EN"}</span>
           </Button>
           <ThemeCustomizerButton />
           <Button type="text" aria-label={l(ui.toggleTheme)} onClick={toggle} icon={theme === "dark" ? <Sun /> : <Moon />} />

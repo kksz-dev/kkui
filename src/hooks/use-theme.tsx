@@ -35,7 +35,7 @@ function ensureLookFonts() {
   link.href = `https://fonts.googleapis.com/css2?family=${LOOK_FONTS}&display=swap`;
   document.head.appendChild(link);
 }
-export const DEFAULT_PRIMARY = "#1677ff";
+export const DEFAULT_PRIMARY = "#146ae6";
 
 function readTheme(): Theme {
   if (typeof document === "undefined") return "light";

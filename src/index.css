@@ -13,15 +13,15 @@
  * ---------------------------------------------------------------- */
 :root {
   /* brand */
-  --kk-primary: #1677ff;
-  --kk-primary-hover: #4096ff;
+  --kk-primary: #146ae6;
+  --kk-primary-hover: #2e7bef;
   --kk-primary-active: #0958d9;
   --kk-primary-bg: #e6f4ff;
   --kk-primary-bg-hover: #bae0ff;
   --kk-primary-border: #91caff;
   --kk-primary-border-hover: #69b1ff;
-  --kk-primary-text: #1677ff;
-  --kk-primary-text-hover: #4096ff;
+  --kk-primary-text: #146ae6;
+  --kk-primary-text-hover: #2e7bef;
   --kk-primary-text-active: #0958d9;
 
   /* status */
@@ -46,14 +46,14 @@
   --kk-error-bg-hover: #fff1f0;
   --kk-error-border: #ffccc7;
   --kk-error-border-hover: #ffa39e;
-  --kk-info: #1677ff;
-  --kk-info-hover: #4096ff;
+  --kk-info: #146ae6;
+  --kk-info-hover: #2e7bef;
   --kk-info-active: #0958d9;
   --kk-info-bg: #e6f4ff;
   --kk-info-bg-hover: #bae0ff;
   --kk-info-border: #91caff;
   --kk-info-border-hover: #69b1ff;
-  --kk-link: #1677ff;
+  --kk-link: #146ae6;
   --kk-link-hover: #69b1ff;
   --kk-link-active: #0958d9;
 
@@ -65,7 +65,7 @@
   --kk-text-heading: rgba(0, 0, 0, 0.88);
   --kk-text-description: rgba(0, 0, 0, 0.58);
   --kk-text-disabled: rgba(0, 0, 0, 0.25);
-  --kk-text-placeholder: rgba(0, 0, 0, 0.5);
+  --kk-text-placeholder: rgba(0, 0, 0, 0.58);
   --kk-text-light-solid: #fff;
 
   /* neutral: fill */
@@ -110,7 +110,7 @@
   --kk-mask-blur: 0px;
 
   /* data-visualisation palette: five hues that stay distinct in both themes */
-  --kk-chart-1: #1677ff;
+  --kk-chart-1: #146ae6;
   --kk-chart-2: #52c41a;
   --kk-chart-3: #faad14;
   --kk-chart-4: #722ed1;
@@ -122,7 +122,7 @@
   --kk-sidebar-border: #f0f0f0;
   --kk-sidebar-item-hover: rgba(0, 0, 0, 0.04);
   --kk-sidebar-item-active-bg: #e6f4ff;
-  --kk-sidebar-item-active-text: #1677ff;
+  --kk-sidebar-item-active-text: #146ae6;
   --kk-line-width-bold: 2px;
   --kk-control-outline-width: 2px;
   --kk-control-outline: rgba(5, 145, 255, 0.1);
@@ -985,10 +985,10 @@ html.look-khomdap {
   --kk-error-border: #f1b4a8;
   --kk-text: #2c1d12;
   --kk-text-secondary: rgba(44, 29, 18, 0.74);
-  --kk-text-tertiary: rgba(44, 29, 18, 0.6);
+  --kk-text-tertiary: rgba(44, 29, 18, 0.7);
   --kk-text-heading: #2c1d12;
-  --kk-text-description: rgba(44, 29, 18, 0.6);
-  --kk-text-placeholder: rgba(44, 29, 18, 0.5);
+  --kk-text-description: rgba(44, 29, 18, 0.7);
+  --kk-text-placeholder: rgba(44, 29, 18, 0.66);
   --kk-bg-container: #fffaf0;
   --kk-bg-elevated: #fffdf7;
   --kk-bg-layout: #f4e9d2;
