@@ -183,7 +183,7 @@ function CheckableTag({ className, checked, defaultChecked = false, onChange, on
       className={cn(
         "inline-flex h-[22px] cursor-pointer items-center rounded-sm border border-transparent px-[7px] text-xs leading-5 select-none",
         "transition-colors duration-mid ease-kk-in-out outline-none focus-visible:ring-[3px] focus-visible:ring-primary/30",
-        isChecked ? "bg-primary text-white hover:bg-primary-hover active:bg-primary-active" : "text-text hover:text-primary active:bg-primary-bg",
+        isChecked ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active" : "text-text hover:text-primary active:bg-primary-bg",
         className,
       )}
       onClick={(e) => {

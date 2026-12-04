@@ -547,7 +547,7 @@ export function Tour({
           className={cn(
             "pointer-events-auto relative w-[500px] max-w-[calc(100vw-32px)] rounded-lg p-4 shadow-kk",
             animated && "kk-in kk-in-zoom transition-[top,left] duration-mid ease-kk-in-out",
-            isPrimary ? "bg-primary text-white" : "bg-bg-elevated text-text border border-border/50",
+            isPrimary ? "bg-primary text-primary-foreground" : "bg-bg-elevated text-text border border-border/50",
             currentStep?.className,
           )}
         >

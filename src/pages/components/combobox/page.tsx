@@ -5,6 +5,8 @@ import Basic from "./demos/basic";
 import basicCode from "./demos/basic.tsx?raw";
 import SizeStatus from "./demos/size-status";
 import sizeStatusCode from "./demos/size-status.tsx?raw";
+import Thai from "./demos/thai";
+import thaiCode from "./demos/thai.tsx?raw";
 import CreateDemo from "./demos/create";
 import createCode from "./demos/create.tsx?raw";
 
@@ -40,6 +42,16 @@ export default function Page() {
           component: <CreateDemo />,
           size: "compact",
         },
+        {
+          title: tr("ค้นหาภาษาไทย", "Thai Search"),
+          description: tr(
+            "สระอำที่พิมพ์เป็น นิกคหิต + สระอา ก็ค้นเจอ และ Enter ระหว่างเรียบเรียงตัวอักษร (IME) จะไม่เลือกรายการ",
+            "Sara Am typed as nikhahit + sara aa still matches, and Enter during IME composition does not commit an option.",
+          ),
+          code: thaiCode,
+          component: <Thai />,
+          size: "compact",
+        },
       ]}
       api={[
         {
@@ -54,6 +66,7 @@ export default function Page() {
             { property: "searchPlaceholder", description: "Popup search placeholder and accessible name", type: "string", default: "'Search…'" },
             { property: "emptyText", description: "Content shown when nothing matches", type: "ReactNode", default: "'No matches'" },
             { property: "disabled", description: "Disable the control", type: "boolean", default: "false" },
+            { property: "readOnly", description: "Show the value without letting the user open, change or clear it", type: "boolean", default: "false" },
             { property: "allowClear", description: "Show a clear control", type: "boolean", default: "false" },
             { property: "size", description: "Control size", type: "'sm' | 'md' | 'lg'", default: "'md'" },
             { property: "status", description: "Validation state", type: "'error' | 'warning'", default: "-" },

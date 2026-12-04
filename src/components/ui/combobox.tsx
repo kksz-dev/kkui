@@ -31,6 +31,8 @@ export interface ComboboxProps
   searchPlaceholder?: string;
   emptyText?: React.ReactNode;
   disabled?: boolean;
+  /** Shows the value but cannot open, change or clear it (still focusable and submitted with the form). */
+  readOnly?: boolean;
   allowClear?: boolean;
   size?: "sm" | "md" | "lg";
   status?: "error" | "warning";
@@ -52,11 +54,18 @@ function textOf(option: ComboboxOption): string {
 }
 
 /**
+ * Search key. NFKD matters for Thai: "นำ" can be typed as U+0E33 or as U+0E4D U+0E32, which look the
+ * same but do not match under a plain includes().
+ */
+function fold(text: string): string {
+  return text.normalize("NFKD").toLowerCase();
+}
+
+/**
  * A single-select box that searches inside its own popup — the shape people
  * reach for when Select feels too rigid and AutoComplete too free.
  */
 export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(function Combobox(props, forwardedRef) {
-  const isControlled = React.useRef(Object.prototype.hasOwnProperty.call(props, "value")).current;
   const {
     options,
     value: valueProp,
@@ -69,6 +78,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
     searchPlaceholder = "Search…",
     emptyText = "No matches",
     disabled = false,
+    readOnly = false,
     allowClear = false,
     size = "md",
     status,
@@ -83,6 +93,9 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
     onKeyDown: onTriggerKeyDown,
     ...rest
   } = props;
+  // `value={undefined}` means uncontrolled, as for every native input. (It used to count as controlled
+  // for good, so a selection made through `value={form.field}` never showed until the form wrote it back.)
+  const isControlled = valueProp !== undefined;
   const [innerValue, setInnerValue] = React.useState<string | null>(defaultValue);
   const value = isControlled ? (valueProp ?? null) : innerValue;
 
@@ -194,16 +207,16 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
   const selected = options.find((o) => o.value === value) ?? null;
 
   const matches = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = fold(query.trim());
     if (!q) return options;
-    return options.filter((o) => `${textOf(o)} ${o.value} ${o.group ?? ""}`.toLowerCase().includes(q));
+    return options.filter((o) => fold(`${textOf(o)} ${o.value} ${o.group ?? ""}`).includes(q));
   }, [options, query]);
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = fold(query.trim());
   const canCreate =
     allowCreate &&
     normalizedQuery.length > 0 &&
-    !options.some((option) => textOf(option).toLowerCase() === normalizedQuery || option.value.toLowerCase() === normalizedQuery);
+    !options.some((option) => fold(textOf(option)) === normalizedQuery || fold(option.value) === normalizedQuery);
 
   const groups = React.useMemo(() => {
     const map = new Map<string, ComboboxOption[]>();
@@ -242,11 +255,8 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
 
   const create = () => {
     const text = query.trim();
-    const normalized = text.toLowerCase();
-    if (
-      !text ||
-      options.some((option) => textOf(option).toLowerCase() === normalized || option.value.toLowerCase() === normalized)
-    ) return;
+    const normalized = fold(text);
+    if (!text || options.some((option) => fold(textOf(option)) === normalized || fold(option.value) === normalized)) return;
     onCreate?.(text);
     if (!isControlled) setInnerValue(text);
     onChange?.(text);
@@ -254,6 +264,8 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    // Enter / arrows while an IME is composing belong to the IME, not to the list
+    if (e.nativeEvent.isComposing && e.key !== "Escape") return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!optionCount) return;
@@ -294,16 +306,22 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
         aria-invalid={status === "error" || rest["aria-invalid"] || undefined}
         disabled={disabled}
         data-slot="combobox"
+        data-readonly={readOnly || undefined}
         onClick={(event) => {
           onClick?.(event);
-          if (!event.defaultPrevented && !disabled) setOpen((current) => !current);
+          if (!event.defaultPrevented && !disabled && !readOnly) setOpen((current) => !current);
         }}
         onKeyDown={(e) => {
           onTriggerKeyDown?.(e);
           if (e.defaultPrevented) return;
+          if (readOnly) return;
           if (!open && (e.key === "ArrowDown" || e.key === "Enter")) {
             e.preventDefault();
             setOpen(true);
+          } else if (!open && allowClear && value && !disabled && (e.key === "Delete" || e.key === "Backspace")) {
+            // the clear icon is a mouse target only; this is its keyboard route
+            e.preventDefault();
+            commit(null);
           }
         }}
         className={cn(
@@ -311,9 +329,10 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
           "transition-[border-color,box-shadow] duration-mid ease-kk-in-out outline-none",
           "hover:border-primary-hover focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20",
           SIZE[size],
-          status === "error" && "border-error focus-visible:border-error focus-visible:ring-error/20",
-          status === "warning" && "border-warning focus-visible:border-warning focus-visible:ring-warning/20",
+          status === "error" && "border-error hover:border-error-hover focus-visible:border-error focus-visible:ring-error/20",
+          status === "warning" && "border-warning hover:border-warning-hover focus-visible:border-warning focus-visible:ring-warning/20",
           disabled && "cursor-not-allowed bg-bg-container-disabled text-text-disabled hover:border-border",
+          readOnly && !disabled && "cursor-default bg-fill-alter hover:border-border",
           className,
         )}
         style={style}
@@ -327,7 +346,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
         </span>
 
         <span className="flex shrink-0 items-center gap-1 text-text-quaternary">
-          {allowClear && value && !disabled && (
+          {allowClear && value && !disabled && !readOnly && (
             <span
               data-slot="combobox-clear"
               role="button"

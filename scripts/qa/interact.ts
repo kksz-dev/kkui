@@ -715,11 +715,53 @@ const cases: Case[] = [
       return { ok: text(trigger).includes("Singapore"), detail: text(trigger).slice(0, 24) };`,
   },
   {
+    name: "combobox finds Thai text typed as nikhahit + sara aa",
+    path: "/components/combobox",
+    script: `
+      const triggers = $$("[data-slot=combobox]");
+      const trigger = triggers.find((t) => text(t).includes("เลือกสาขา"));
+      if (!trigger) return { ok: false, detail: "thai demo missing" };
+      trigger.scrollIntoView({ block: "center" });
+      await wait(250);
+      await click(trigger, 450);
+      const input = $("[data-slot=combobox-popup] input");
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      // "สำนัก" with U+0E33 decomposed to U+0E4D U+0E32
+      setter.call(input, "ส\u0e4d\u0e32นัก");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      await wait(350);
+      const options = $$("[data-slot=combobox-option]");
+      return { ok: options.length === 1 && text(options[0]).includes("สำนักงานใหญ่"), detail: "matches=" + options.length };`,
+  },
+  {
+    name: "combobox clears with Delete from the keyboard",
+    path: "/components/combobox",
+    script: `
+      const trigger = $("[data-slot=combobox]");
+      if (!text(trigger).includes("Thailand")) return { ok: false, detail: "start=" + text(trigger) };
+      trigger.focus();
+      await key(trigger, "Delete", 350);
+      return { ok: !text(trigger).includes("Thailand"), detail: text(trigger).slice(0, 24) };`,
+  },
+  {
+    name: "date picker opens with Enter and closes with Escape",
+    path: "/components/date-picker",
+    script: `
+      const trigger = $("[data-slot=date-picker]");
+      if (trigger.tabIndex !== 0) return { ok: false, detail: "trigger not focusable, tabIndex=" + trigger.tabIndex };
+      trigger.focus();
+      await key(trigger, "Enter", 450);
+      const opened = trigger.getAttribute("aria-expanded") === "true";
+      await key(trigger, "Escape", 350);
+      return { ok: opened && trigger.getAttribute("aria-expanded") === "false", detail: "opened=" + opened + " expanded=" + trigger.getAttribute("aria-expanded") };`,
+  },
+  {
     name: "combobox creates a value",
     path: "/components/combobox",
     script: `
       const triggers = $$("[data-slot=combobox]");
-      const trigger = triggers[triggers.length - 1];
+      // the create demo sits before the Thai demo
+      const trigger = triggers[triggers.length - 2];
       trigger.scrollIntoView({ block: "center" });
       await wait(250);
       await click(trigger, 450);

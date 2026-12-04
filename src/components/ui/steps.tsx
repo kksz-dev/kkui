@@ -230,7 +230,7 @@ function Steps({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-full border text-sm transition-colors",
                     stepStatus === "finish" && "border-primary bg-bg-container text-primary",
-                    stepStatus === "process" && "border-primary bg-primary text-white font-medium",
+                    stepStatus === "process" && "border-primary bg-primary text-primary-foreground font-medium",
                     stepStatus === "wait" && "border-border bg-bg-container text-text-quaternary",
                     stepStatus === "error" && "border-error bg-bg-container text-error",
                   )}
@@ -349,7 +349,7 @@ function Steps({
                 "relative z-10 flex items-center justify-center rounded-full border transition-colors duration-mid select-none",
                 iconSizeClass,
                 stepStatus === "finish" && "border-primary bg-bg-container text-primary",
-                stepStatus === "process" && "border-primary bg-primary text-white font-medium",
+                stepStatus === "process" && "border-primary bg-primary text-primary-foreground font-medium",
                 stepStatus === "wait" && "border-border bg-bg-container text-text-quaternary font-medium",
                 stepStatus === "error" && "border-error bg-bg-container text-error",
               )}

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Highlight, themes, type Language } from "prism-react-renderer";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -21,17 +22,14 @@ export function useCopy(timeout = 1500) {
 export function CopyButton({ text, className }: { text: string; className?: string }) {
   const { copied, copy } = useCopy();
   return (
-    <button
-      type="button"
+    <Button
+      type="text"
+      size="sm"
       aria-label="Copy code"
       onClick={() => void copy(text)}
-      className={cn(
-        "inline-flex size-7 items-center justify-center rounded-md text-text-tertiary transition-colors hover:bg-fill-tertiary hover:text-text",
-        className,
-      )}
-    >
-      {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
-    </button>
+      className={cn("text-text-tertiary", className)}
+      icon={copied ? <Check className="text-success" /> : <Copy />}
+    />
   );
 }
 

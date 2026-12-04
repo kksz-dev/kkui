@@ -136,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-border-secondary py-8 text-center text-sm text-text-tertiary">KKUI · MIT · Built by KKimSoulz</footer>
+      <footer className="flex h-14 items-center justify-center border-t border-border-secondary text-sm text-text-tertiary">KKUI · MIT · Built by KKimSoulz</footer>
     </div>
   );
 }

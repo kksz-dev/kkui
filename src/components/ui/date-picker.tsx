@@ -353,7 +353,7 @@ function DatePanel({
                     !isEdge && !isDisabled && "hover:bg-fill-secondary",
                     inRange && !isEdge && "text-primary",
                     isToday && !isEdge && "ring-1 ring-inset ring-primary font-semibold text-primary",
-                    isEdge && "bg-primary text-white shadow-sm hover:bg-primary",
+                    isEdge && "bg-primary text-primary-foreground shadow-sm hover:bg-primary",
                     isDisabled && "cursor-not-allowed text-text-disabled hover:bg-transparent",
                   )}
                 >
@@ -395,7 +395,7 @@ function DatePanel({
                 onClick={() => onSelect(weekStart)}
                 className={cn(
                   "grid w-full grid-cols-8 rounded-md transition-colors duration-fast",
-                  selected ? "bg-primary text-white" : "hover:bg-fill-tertiary",
+                  selected ? "bg-primary text-primary-foreground" : "hover:bg-fill-tertiary",
                   isDisabled && "cursor-not-allowed opacity-40",
                 )}
               >
@@ -437,7 +437,7 @@ function DatePanel({
             className={cn(
               cellBase,
               "hover:bg-fill-tertiary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >
@@ -463,7 +463,7 @@ function DatePanel({
             className={cn(
               cellBase,
               "h-12 hover:bg-fill-tertiary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >
@@ -492,7 +492,7 @@ function DatePanel({
               cellBase,
               "hover:bg-fill-tertiary",
               outside && "text-text-quaternary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >
@@ -631,6 +631,37 @@ function PresetList({ presets, onPick }: { presets: { label: React.ReactNode }[]
 /* ------------------------------------------------------------------ */
 /* DatePicker                                                          */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Keyboard + ARIA for the picker trigger. The trigger is a div (it holds a clear button), so it needs
+ * tabIndex, a role and its own key handling: before this the picker could not be opened or dismissed
+ * without a mouse, and Escape inside a Modal closed the whole Modal instead of the calendar.
+ */
+function pickerTriggerProps(open: boolean, disabled: boolean, setOpen: (next: boolean) => void) {
+  return {
+    role: "combobox" as const,
+    tabIndex: disabled ? -1 : 0,
+    "aria-haspopup": "dialog" as const,
+    "aria-expanded": open,
+    "aria-disabled": disabled || undefined,
+    onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (disabled) return;
+      if (e.key === "Escape" && open) {
+        // this also receives keys bubbling out of the popup (React portals bubble through the tree)
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+        (e.currentTarget as HTMLElement).focus();
+        return;
+      }
+      if (e.target !== e.currentTarget) return;
+      if (e.key === "Enter" || e.key === " " || (e.key === "ArrowDown" && e.altKey)) {
+        e.preventDefault();
+        setOpen(!open);
+      }
+    },
+  };
+}
 
 export function DatePicker({
   value: controlledValue,
@@ -785,6 +816,7 @@ export function DatePicker({
       id={id}
       data-slot="date-picker"
       data-disabled={disabled || undefined}
+      {...pickerTriggerProps(open, !!disabled, setOpen)}
       onClick={() => !disabled && setOpen(!open)}
       className={cn(
         "relative inline-flex select-none items-center justify-between gap-2 transition-all duration-mid ease-kk-in-out",
@@ -1124,6 +1156,7 @@ export function RangePicker({
       ref={triggerRef}
       data-slot="range-picker"
       data-disabled={allDisabled || undefined}
+      {...pickerTriggerProps(open, !!allDisabled, setOpen)}
       onClick={() => !allDisabled && setOpen(!open)}
       className={cn(
         "relative inline-flex select-none items-center gap-2 transition-all duration-mid ease-kk-in-out",

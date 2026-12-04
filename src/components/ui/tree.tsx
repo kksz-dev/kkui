@@ -1082,9 +1082,9 @@ function Tree({
                   className={cn(
                     "relative z-1 mr-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border transition-[background-color,border-color]",
                     isChecked
-                      ? "border-primary bg-primary text-white"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : isHalfChecked
-                      ? "border-primary bg-primary text-white"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-bg-container hover:border-primary",
                     (isDisabled || node.disableCheckbox) &&
                       "cursor-not-allowed border-border bg-bg-container-disabled text-text-disabled"
@@ -1111,7 +1111,7 @@ function Tree({
                   !isDisabled && "cursor-pointer hover:bg-fill-tertiary",
                   isSelected &&
                     (directory
-                      ? "bg-primary text-white hover:bg-primary-hover!"
+                      ? "bg-primary text-primary-foreground hover:bg-primary-hover!"
                       : "bg-primary-bg font-medium text-primary hover:bg-primary-bg-hover!"),
                   blockNode && "flex-1",
                   isDisabled && "cursor-not-allowed text-text-disabled hover:bg-transparent"

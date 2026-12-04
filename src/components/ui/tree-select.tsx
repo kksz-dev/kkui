@@ -148,7 +148,7 @@ function TreeCheckbox({ checked, indeterminate, disabled }: { checked: boolean; 
       data-slot="tree-select-checkbox"
       className={cn(
         "relative me-2 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-border bg-bg-container transition-colors duration-mid",
-        checked && !disabled && "border-primary bg-primary text-white",
+        checked && !disabled && "border-primary bg-primary text-primary-foreground",
         !checked && !disabled && "group-hover/row:border-primary",
         disabled && "cursor-not-allowed border-border bg-bg-container-disabled",
       )}

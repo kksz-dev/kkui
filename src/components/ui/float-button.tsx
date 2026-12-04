@@ -68,7 +68,7 @@ export function FloatButton({
     "transition-[background-color,color,box-shadow,transform] duration-mid ease-kk-in-out",
     "focus-visible:ring-[3px] focus-visible:ring-primary/30",
     showDescription ? "size-12" : "size-10",
-    type === "primary" ? "bg-primary text-white hover:bg-primary-hover" : "bg-bg-elevated text-text hover:bg-fill-tertiary",
+    type === "primary" ? "bg-primary text-primary-foreground hover:bg-primary-hover" : "bg-bg-elevated text-text hover:bg-fill-tertiary",
     // joined inside an attached group: the group owns the radius, the shadow and the dividers
     group?.attached
       ? "rounded-none"

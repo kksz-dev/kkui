@@ -10,7 +10,7 @@
     <meta name="description" content="KKUI — a complete enterprise React component set on Tailwind CSS v4. Copy the source, own the code." />
     <title>KKUI — Tailwind v4 React UI kit</title>
     <script>
-      (function(){try{var t=localStorage.getItem('kkui-theme');var d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();
+      (function(){try{var t=localStorage.getItem('kkui-theme');var d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');if(localStorage.getItem('kkui-look')==='khomdap')document.documentElement.classList.add('look-khomdap');if(localStorage.getItem('kkui-glass')==='off')document.documentElement.classList.add('kk-solid');}catch(e){}})();
     </script>
   </head>
   <body>

@@ -13,15 +13,15 @@
  * ---------------------------------------------------------------- */
 :root {
   /* brand */
-  --kk-primary: #1677ff;
-  --kk-primary-hover: #4096ff;
+  --kk-primary: #146ae6;
+  --kk-primary-hover: #2e7bef;
   --kk-primary-active: #0958d9;
   --kk-primary-bg: #e6f4ff;
   --kk-primary-bg-hover: #bae0ff;
   --kk-primary-border: #91caff;
   --kk-primary-border-hover: #69b1ff;
-  --kk-primary-text: #1677ff;
-  --kk-primary-text-hover: #4096ff;
+  --kk-primary-text: #146ae6;
+  --kk-primary-text-hover: #2e7bef;
   --kk-primary-text-active: #0958d9;
 
   /* status */
@@ -46,26 +46,26 @@
   --kk-error-bg-hover: #fff1f0;
   --kk-error-border: #ffccc7;
   --kk-error-border-hover: #ffa39e;
-  --kk-info: #1677ff;
-  --kk-info-hover: #4096ff;
+  --kk-info: #146ae6;
+  --kk-info-hover: #2e7bef;
   --kk-info-active: #0958d9;
   --kk-info-bg: #e6f4ff;
   --kk-info-bg-hover: #bae0ff;
   --kk-info-border: #91caff;
   --kk-info-border-hover: #69b1ff;
-  --kk-link: #1677ff;
+  --kk-link: #146ae6;
   --kk-link-hover: #69b1ff;
   --kk-link-active: #0958d9;
 
   /* neutral: text */
   --kk-text: rgba(0, 0, 0, 0.88);
   --kk-text-secondary: rgba(0, 0, 0, 0.65);
-  --kk-text-tertiary: rgba(0, 0, 0, 0.45);
+  --kk-text-tertiary: rgba(0, 0, 0, 0.58);
   --kk-text-quaternary: rgba(0, 0, 0, 0.25);
   --kk-text-heading: rgba(0, 0, 0, 0.88);
-  --kk-text-description: rgba(0, 0, 0, 0.45);
+  --kk-text-description: rgba(0, 0, 0, 0.58);
   --kk-text-disabled: rgba(0, 0, 0, 0.25);
-  --kk-text-placeholder: rgba(0, 0, 0, 0.25);
+  --kk-text-placeholder: rgba(0, 0, 0, 0.58);
   --kk-text-light-solid: #fff;
 
   /* neutral: fill */
@@ -95,10 +95,13 @@
   --kk-split: rgba(5, 5, 5, 0.06);
 
   /* size */
+  /* square scale (2026-12): 2 / 3 / 4 / 6 / 6 / 8. Only rounded-full stays round. */
   --kk-radius-xs: 2px;
-  --kk-radius-sm: 4px;
-  --kk-radius: 6px;
-  --kk-radius-lg: 8px;
+  --kk-radius-sm: 3px;
+  --kk-radius: 4px;
+  --kk-radius-lg: 6px;
+  --kk-radius-xl: 6px;
+  --kk-radius-2xl: 8px;
   --kk-control-height-xs: 16px;
   --kk-control-height-sm: 24px;
   --kk-control-height: 32px;
@@ -107,7 +110,7 @@
   --kk-mask-blur: 0px;
 
   /* data-visualisation palette: five hues that stay distinct in both themes */
-  --kk-chart-1: #1677ff;
+  --kk-chart-1: #146ae6;
   --kk-chart-2: #52c41a;
   --kk-chart-3: #faad14;
   --kk-chart-4: #722ed1;
@@ -119,7 +122,7 @@
   --kk-sidebar-border: #f0f0f0;
   --kk-sidebar-item-hover: rgba(0, 0, 0, 0.04);
   --kk-sidebar-item-active-bg: #e6f4ff;
-  --kk-sidebar-item-active-text: #1677ff;
+  --kk-sidebar-item-active-text: #146ae6;
   --kk-line-width-bold: 2px;
   --kk-control-outline-width: 2px;
   --kk-control-outline: rgba(5, 145, 255, 0.1);
@@ -128,8 +131,8 @@
   --kk-control-item-bg-active-hover: #bae0ff;
 
   /* typography */
-  --kk-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "IBM Plex Sans Thai", "Noto Sans Thai", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+  --kk-font-family: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans Thai", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
   --kk-font-family-code: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
   --kk-font-size-sm: 12px;
@@ -187,7 +190,7 @@
   --popover: var(--kk-bg-elevated);
   --popover-foreground: var(--kk-text);
   --primary: var(--kk-primary);
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--kk-on-primary, #ffffff);
   --secondary: var(--kk-fill-tertiary);
   --secondary-foreground: var(--kk-text);
   --muted: var(--kk-bg-layout);
@@ -260,12 +263,12 @@
 
   --kk-text: rgba(255, 255, 255, 0.85);
   --kk-text-secondary: rgba(255, 255, 255, 0.65);
-  --kk-text-tertiary: rgba(255, 255, 255, 0.45);
+  --kk-text-tertiary: rgba(255, 255, 255, 0.6);
   --kk-text-quaternary: rgba(255, 255, 255, 0.25);
   --kk-text-heading: rgba(255, 255, 255, 0.85);
-  --kk-text-description: rgba(255, 255, 255, 0.45);
+  --kk-text-description: rgba(255, 255, 255, 0.6);
   --kk-text-disabled: rgba(255, 255, 255, 0.25);
-  --kk-text-placeholder: rgba(255, 255, 255, 0.25);
+  --kk-text-placeholder: rgba(255, 255, 255, 0.5);
 
   --kk-fill: rgba(255, 255, 255, 0.18);
   --kk-fill-secondary: rgba(255, 255, 255, 0.12);
@@ -303,7 +306,7 @@
   --kk-shadow-card: 0 1px 2px -2px rgba(0, 0, 0, 0.64), 0 3px 6px 0 rgba(0, 0, 0, 0.48),
     0 5px 12px 4px rgba(0, 0, 0, 0.36);
 
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--kk-on-primary, #ffffff);
   --destructive-foreground: #ffffff;
 }
 
@@ -446,13 +449,13 @@
   --color-purple-bg: #f9f0ff;
   --color-purple-border: #d3adf7;
 
-  /* radius (matches Tailwind defaults: sm 4 / md 6 / lg 8) */
+  /* radius: square scale, see --kk-radius-* in :root */
   --radius-xs: var(--kk-radius-xs);
   --radius-sm: var(--kk-radius-sm);
   --radius-md: var(--kk-radius);
   --radius-lg: var(--kk-radius-lg);
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  --radius-xl: var(--kk-radius-xl);
+  --radius-2xl: var(--kk-radius-2xl);
 
   /* control heights: h-control-sm / h-control / h-control-lg */
   --spacing-control-xs: var(--kk-control-height-xs);
@@ -812,4 +815,284 @@
   50% {
     background-position: 100% 50%;
   }
+}
+
+/* =====================================================================================================
+   Liquid glass (2026-12 house style)
+   Surfaces (cards, popups, sheets, bars, sidebar) turn into frosted glass over a soft colour wash.
+   Everything is built from the existing --kk-* tokens with color-mix(), so the theme editor, dark mode
+   and the Khomdap look all recolour it for free.
+   Fallbacks: a surface stays solid (the plain tokens above) when the browser has no backdrop-filter,
+   when the user asks for less transparency, or when <html class="kk-solid"> is set.
+   ===================================================================================================== */
+:root {
+  --kk-glass-blur: 18px;
+  --kk-glass-saturate: 150%;
+  --kk-glass-bg: color-mix(in srgb, var(--kk-bg-layout) 72%, var(--kk-primary-bg));
+  --kk-glass-glow-1: color-mix(in srgb, var(--kk-primary) 22%, transparent);
+  --kk-glass-glow-2: color-mix(in srgb, var(--kk-chart-4) 12%, transparent);
+  --kk-glass-glow-3: color-mix(in srgb, var(--kk-chart-3) 16%, transparent);
+  /* panel = page surfaces; strong = popups and sheets, which sit over busy content and need more opacity */
+  --kk-glass-panel: color-mix(in srgb, var(--kk-bg-container) 66%, transparent);
+  --kk-glass-panel-soft: color-mix(in srgb, var(--kk-bg-container) 44%, transparent);
+  --kk-glass-panel-strong: color-mix(in srgb, var(--kk-bg-elevated) 86%, transparent);
+  --kk-glass-line: rgba(30, 40, 80, 0.12);
+  --kk-glass-hi: rgba(255, 255, 255, 0.85);
+  --kk-glass-lo: rgba(255, 255, 255, 0.3);
+  --kk-glass-sheen: rgba(255, 255, 255, 0.5);
+  --kk-glass-shadow: rgba(40, 60, 120, 0.12);
+}
+.dark {
+  --kk-glass-bg: color-mix(in srgb, var(--kk-bg-layout) 55%, var(--kk-primary-bg));
+  --kk-glass-glow-1: color-mix(in srgb, var(--kk-primary) 30%, transparent);
+  --kk-glass-glow-2: color-mix(in srgb, var(--kk-chart-4) 24%, transparent);
+  --kk-glass-glow-3: color-mix(in srgb, var(--kk-chart-5) 14%, transparent);
+  --kk-glass-panel: color-mix(in srgb, color-mix(in srgb, var(--kk-bg-container) 80%, var(--kk-primary-bg)) 66%, transparent);
+  --kk-glass-panel-soft: rgba(255, 255, 255, 0.04);
+  --kk-glass-panel-strong: color-mix(in srgb, var(--kk-bg-elevated) 88%, transparent);
+  --kk-glass-line: rgba(255, 255, 255, 0.12);
+  --kk-glass-hi: rgba(255, 255, 255, 0.14);
+  --kk-glass-lo: rgba(255, 255, 255, 0.04);
+  --kk-glass-sheen: rgba(255, 255, 255, 0.07);
+  --kk-glass-shadow: rgba(0, 0, 0, 0.5);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    html:not(.kk-solid) body {
+      background:
+        radial-gradient(55% 40% at 12% 0%, var(--kk-glass-glow-1), transparent 70%),
+        radial-gradient(50% 45% at 100% 38%, var(--kk-glass-glow-2), transparent 70%),
+        radial-gradient(60% 45% at 22% 100%, var(--kk-glass-glow-3), transparent 70%),
+        var(--kk-glass-bg);
+      background-attachment: fixed;
+    }
+
+    /* page-level surfaces */
+    html:not(.kk-solid) :is(
+      [data-slot="card"],
+      [data-slot="stat-card"],
+      [data-slot="descriptions"],
+      [data-slot="alert"],
+      [data-slot="result"]
+    ):not(.kk-solid) {
+      background:
+        linear-gradient(155deg, var(--kk-glass-sheen), transparent 45%),
+        var(--kk-glass-panel);
+      border-color: var(--kk-glass-line);
+      -webkit-backdrop-filter: blur(var(--kk-glass-blur)) saturate(var(--kk-glass-saturate));
+      backdrop-filter: blur(var(--kk-glass-blur)) saturate(var(--kk-glass-saturate));
+      box-shadow:
+        0 8px 24px -8px var(--kk-glass-shadow),
+        inset 0 1px 0 var(--kk-glass-hi),
+        inset 0 -1px 0 var(--kk-glass-lo);
+    }
+
+    /* bars: header, footer, sidebar, sider */
+    html:not(.kk-solid) :is(
+      [data-slot="app-bar"],
+      [data-slot="site-header"],
+      [data-slot="layout-footer"],
+      [data-slot="layout-sider"],
+      [data-slot="app-sidebar"],
+      [data-slot="bottom-nav"]
+    ):not(.kk-solid) {
+      background:
+        linear-gradient(180deg, var(--kk-glass-sheen), transparent),
+        var(--kk-glass-panel);
+      border-color: var(--kk-glass-line);
+      -webkit-backdrop-filter: blur(var(--kk-glass-blur)) saturate(var(--kk-glass-saturate));
+      backdrop-filter: blur(var(--kk-glass-blur)) saturate(var(--kk-glass-saturate));
+    }
+
+    /* floating surfaces: popups, menus, sheets, dialogs, toasts. The shadow-kk class marks every popup in the library. */
+    html:not(.kk-solid) :is(
+      [data-slot="modal"],
+      [data-slot="drawer"],
+      [data-slot="app-sidebar-panel"],
+      [data-slot="command-palette-panel"],
+      [data-slot="tour-card"],
+      .bg-bg-elevated.shadow-kk,
+      .bg-bg-elevated.shadow-kk-secondary
+    ):not(.kk-solid) {
+      background:
+        linear-gradient(155deg, var(--kk-glass-sheen), transparent 40%),
+        var(--kk-glass-panel-strong);
+      border-color: var(--kk-glass-line);
+      -webkit-backdrop-filter: blur(calc(var(--kk-glass-blur) * 1.3)) saturate(var(--kk-glass-saturate));
+      backdrop-filter: blur(calc(var(--kk-glass-blur) * 1.3)) saturate(var(--kk-glass-saturate));
+      box-shadow:
+        0 18px 48px -12px var(--kk-glass-shadow),
+        inset 0 1px 0 var(--kk-glass-hi);
+    }
+
+    /* fields: a touch of glass, kept readable */
+    html:not(.kk-solid) :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="input-number"], [data-slot="date-picker"], [data-slot="combobox"]) {
+      background-color: color-mix(in srgb, var(--kk-bg-container) 72%, transparent);
+    }
+    html:not(.kk-solid) :is([data-slot="input"], [data-slot="select-trigger"]) ::placeholder {
+      color: var(--kk-text-placeholder);
+    }
+  }
+}
+
+/* =====================================================================================================
+   Look: Khomdap (optional). <html class="look-khomdap"> + the usual light / dark switch.
+   Taken from the Khomdap night-village game UI: sky-dark glass, gold lantern edges, lamp-amber glow
+   on the one thing to press, jade / violet / red as the supporting accents, Mitr for display text.
+   Dark is the native mode. Light is "paper": the cream and ink the game uses for letters and cards.
+   Only tokens change here; no component is restyled except display type and the glow.
+   ===================================================================================================== */
+html.look-khomdap {
+  --kk-font-display: "Mitr", "Anuphan", "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+  --kk-font-family: "Anuphan", "IBM Plex Sans Thai", "Noto Sans Thai", -apple-system, "Segoe UI", sans-serif;
+  --kk-radius-xs: 2px;
+  --kk-radius-sm: 3px;
+  --kk-radius: 4px;
+  --kk-radius-lg: 6px;
+
+  /* paper (light) */
+  --kk-primary: #b45309;
+  --kk-primary-hover: #c2610f;
+  --kk-primary-active: #92400e;
+  --kk-primary-bg: #fdf0d5;
+  --kk-primary-bg-hover: #f9e1b0;
+  --kk-primary-border: #e6c27a;
+  --kk-primary-border-hover: #d9a94d;
+  --kk-primary-text: #9a4608;
+  --kk-primary-text-hover: #b45309;
+  --kk-primary-text-active: #7c3a0a;
+  --kk-on-primary: #ffffff;
+  --kk-link: #9a4608;
+  --kk-link-hover: #b45309;
+  --kk-link-active: #7c3a0a;
+  --kk-info: #6b4fd0;
+  --kk-info-hover: #8466e6;
+  --kk-info-active: #553bb0;
+  --kk-info-bg: #f1ecff;
+  --kk-info-bg-hover: #e2d9ff;
+  --kk-info-border: #c9b9ff;
+  --kk-success: #1f8a68;
+  --kk-success-bg: #e6f6ef;
+  --kk-success-border: #a6dcc7;
+  --kk-warning: #b87500;
+  --kk-warning-bg: #fff3dc;
+  --kk-warning-border: #f2cf8b;
+  --kk-error: #c23b25;
+  --kk-error-hover: #d9533b;
+  --kk-error-active: #9d2c1a;
+  --kk-error-bg: #fdece8;
+  --kk-error-border: #f1b4a8;
+  --kk-text: #2c1d12;
+  --kk-text-secondary: rgba(44, 29, 18, 0.74);
+  --kk-text-tertiary: rgba(44, 29, 18, 0.7);
+  --kk-text-heading: #2c1d12;
+  --kk-text-description: rgba(44, 29, 18, 0.7);
+  --kk-text-placeholder: rgba(44, 29, 18, 0.66);
+  --kk-bg-container: #fffaf0;
+  --kk-bg-elevated: #fffdf7;
+  --kk-bg-layout: #f4e9d2;
+  --kk-border: #d9c7a0;
+  --kk-border-secondary: #eadfc4;
+  --kk-chart-1: #b45309;
+  --kk-chart-2: #1f8a68;
+  --kk-chart-3: #d98a1f;
+  --kk-chart-4: #6b4fd0;
+  --kk-chart-5: #c23b25;
+  --kk-sidebar-bg: #f8eedb;
+  --kk-sidebar-text: #2c1d12;
+  --kk-sidebar-border: #e3d3ab;
+  --kk-sidebar-item-active-bg: #fdf0d5;
+  --kk-sidebar-item-active-text: #9a4608;
+  --kk-control-outline: rgba(180, 83, 9, 0.18);
+  --kk-glass-line: rgba(154, 100, 30, 0.22);
+  --kk-glass-shadow: rgba(120, 70, 20, 0.14);
+  --kk-glow: 0 0 18px rgba(235, 154, 62, 0.28);
+}
+html.look-khomdap.dark {
+  /* night village */
+  --kk-primary: #e9c47d;
+  --kk-primary-hover: #f2d398;
+  --kk-primary-active: #cfa95e;
+  --kk-primary-bg: #2a2212;
+  --kk-primary-bg-hover: #3a2f19;
+  --kk-primary-border: #5e4a22;
+  --kk-primary-border-hover: #7c6230;
+  --kk-primary-text: #e9c47d;
+  --kk-primary-text-hover: #f2d398;
+  --kk-primary-text-active: #cfa95e;
+  --kk-on-primary: #2b1605;
+  --kk-link: #e9c47d;
+  --kk-link-hover: #f2d398;
+  --kk-link-active: #cfa95e;
+  --kk-info: #a98bff;
+  --kk-info-hover: #bda5ff;
+  --kk-info-active: #8f6df0;
+  --kk-info-bg: #1e1a38;
+  --kk-info-bg-hover: #2a2450;
+  --kk-info-border: #473d82;
+  --kk-success: #79dfbd;
+  --kk-success-bg: #12281f;
+  --kk-success-border: #25574a;
+  --kk-warning: #ffb35c;
+  --kk-warning-bg: #2d2010;
+  --kk-warning-border: #6b4a1f;
+  --kk-error: #ef6a52;
+  --kk-error-hover: #f48b78;
+  --kk-error-active: #d4503a;
+  --kk-error-bg: #2f1713;
+  --kk-error-border: #6b2f26;
+  --kk-text: #f6ecd9;
+  --kk-text-secondary: rgba(246, 236, 217, 0.74);
+  --kk-text-tertiary: rgba(246, 236, 217, 0.6);
+  --kk-text-heading: #f6ecd9;
+  --kk-text-description: rgba(246, 236, 217, 0.6);
+  --kk-text-placeholder: rgba(246, 236, 217, 0.5);
+  --kk-text-disabled: rgba(246, 236, 217, 0.28);
+  --kk-bg-container: #0f1128;
+  --kk-bg-elevated: #161938;
+  --kk-bg-layout: #080a1a;
+  --kk-border: #3d3a52;
+  --kk-border-secondary: #2a2840;
+  --kk-split: rgba(233, 196, 125, 0.14);
+  --kk-chart-1: #e9c47d;
+  --kk-chart-2: #79dfbd;
+  --kk-chart-3: #ffb35c;
+  --kk-chart-4: #a98bff;
+  --kk-chart-5: #ef6a52;
+  --kk-sidebar-bg: #0b0d22;
+  --kk-sidebar-text: #f6ecd9;
+  --kk-sidebar-border: #26243c;
+  --kk-sidebar-item-hover: rgba(233, 196, 125, 0.08);
+  --kk-sidebar-item-active-bg: #2a2212;
+  --kk-sidebar-item-active-text: #e9c47d;
+  --kk-control-outline: rgba(233, 196, 125, 0.22);
+  --kk-glass-bg: color-mix(in srgb, #080a1a 88%, #1a1f4a);
+  --kk-glass-glow-1: rgba(169, 139, 255, 0.2);
+  --kk-glass-glow-2: rgba(255, 179, 92, 0.12);
+  --kk-glass-glow-3: rgba(121, 223, 189, 0.08);
+  --kk-glass-panel: rgba(15, 17, 40, 0.66);
+  --kk-glass-panel-strong: rgba(10, 11, 28, 0.9);
+  --kk-glass-line: rgba(233, 196, 125, 0.3);
+  --kk-glass-hi: rgba(233, 196, 125, 0.2);
+  --kk-glass-lo: rgba(233, 196, 125, 0.06);
+  --kk-glass-sheen: rgba(255, 244, 220, 0.06);
+  --kk-glass-shadow: rgba(0, 0, 0, 0.55);
+  --kk-glow: 0 0 26px rgba(255, 170, 80, 0.35);
+}
+html.look-khomdap :is(h1, h2, h3, h4, h5, [data-slot="button"], [data-slot="card-head"], [data-slot="modal"] [id], [data-slot="statistic-value"]) {
+  font-family: var(--kk-font-display);
+}
+/* lamp glow on the primary action, like the game's lit button */
+html.look-khomdap:root [data-slot="button"].bg-primary:not(:disabled) {
+  box-shadow: var(--kk-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+html.look-khomdap :focus-visible {
+  outline: 2px solid var(--kk-primary);
+  outline-offset: 2px;
+}
+
+/* shared: primary buttons get a soft liquid highlight in every look */
+html:not(.kk-solid) [data-slot="button"].bg-primary:not(:disabled) {
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--kk-primary) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }

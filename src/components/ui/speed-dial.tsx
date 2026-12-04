@@ -159,7 +159,7 @@ export function SpeedDial({
         data-open={open || undefined}
         onClick={trigger === "click" ? () => setOpen(!open) : undefined}
         className={cn(
-          "group/fab flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-kk-secondary transition-all duration-mid",
+          "group/fab flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-kk-secondary transition-all duration-mid",
           "hover:bg-primary-hover active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
           open && "bg-primary-active",
         )}

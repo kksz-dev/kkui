@@ -189,7 +189,7 @@ function RadioButton({
         group?.block && "flex-1",
         isChecked
           ? solid
-            ? "z-10 border-primary bg-primary text-white"
+            ? "z-10 border-primary bg-primary text-primary-foreground"
             : "z-10 border-primary bg-bg-container text-primary"
           : "border-border bg-bg-container text-text",
         !disabled && !isChecked && "hover:text-primary hover:border-primary-hover",

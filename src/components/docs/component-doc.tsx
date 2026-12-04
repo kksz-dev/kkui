@@ -287,7 +287,7 @@ export function ComponentDoc({
         )}
         <DocPager slug={slug} />
       </article>
-      <aside className="kk-scrollbar sticky top-20 hidden max-h-[calc(100dvh-6rem)] w-48 shrink-0 self-start overscroll-contain overflow-y-auto pb-2 xl:block">
+      <aside className="kk-scrollbar sticky top-[4.5rem] hidden max-h-[calc(100dvh-5.5rem)] w-48 shrink-0 self-start overscroll-contain overflow-y-auto pb-2 xl:block">
         <AnchorNav items={anchors} />
       </aside>
     </div>

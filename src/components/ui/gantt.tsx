@@ -307,7 +307,7 @@ export function Gantt({
               onClick={() => setScale(s)}
               className={cn(
                 "rounded-md px-2.5 py-1 font-medium capitalize transition-colors",
-                scale === s ? "bg-primary text-white" : "text-text-secondary hover:text-text",
+                scale === s ? "bg-primary text-primary-foreground" : "text-text-secondary hover:text-text",
               )}
             >
               {s}

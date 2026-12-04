@@ -203,7 +203,7 @@ function rowClass({ horizontal, dark, selected, disabled, danger, collapsed }: R
       ? cn(
           "h-[46px] px-4",
           dark
-            ? cn("text-white/65 hover:text-white", selected && "bg-primary text-white hover:text-white")
+            ? cn("text-white/65 hover:text-white", selected && "bg-primary text-primary-foreground hover:text-primary-foreground")
             : cn(
                 "text-text after:pointer-events-none after:absolute after:inset-x-4 after:bottom-0 after:border-b-2 after:border-transparent after:transition-colors after:duration-mid after:content-['']",
                 selected ? "text-primary after:border-primary" : "hover:text-primary hover:after:border-primary",
@@ -213,7 +213,7 @@ function rowClass({ horizontal, dark, selected, disabled, danger, collapsed }: R
           "mx-1 my-1 h-10 w-[calc(100%-8px)] rounded-md px-4",
           collapsed && "justify-center px-0",
           dark
-            ? cn("text-white/65 hover:text-white", selected && "bg-primary text-white hover:text-white")
+            ? cn("text-white/65 hover:text-white", selected && "bg-primary text-primary-foreground hover:text-primary-foreground")
             : cn("text-text", selected ? "bg-control-item-bg-active text-primary" : "hover:bg-bg-text-hover"),
           danger && (dark ? "text-error-hover hover:text-error-hover" : "text-error hover:text-error"),
           danger && selected && !dark && "bg-error-bg",
@@ -336,7 +336,7 @@ function SubMenu({ item, level, keyPath: parentPath, inPopup, theme, probe }: { 
 
   const titleClass = cn(
     rowClass({ horizontal: horizontalRoot, dark, selected: false, disabled: !!item.disabled, danger: false, collapsed: isCollapsedRoot }),
-    childSelected && !item.disabled && (horizontalRoot ? (dark ? "bg-primary text-white" : "text-primary after:border-primary") : dark ? "text-white" : "text-primary"),
+    childSelected && !item.disabled && (horizontalRoot ? (dark ? "bg-primary text-primary-foreground" : "text-primary after:border-primary") : dark ? "text-white" : "text-primary"),
     open && !inline && !item.disabled && (horizontalRoot ? (dark ? "text-white" : "text-primary after:border-primary") : dark ? "text-white" : "bg-bg-text-hover"),
   );
   const popupRef = React.useRef<HTMLDivElement>(null);

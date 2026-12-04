@@ -8,6 +8,7 @@ import { useLocale, tr } from "@/i18n/locale";
 import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import { Switch } from "@/components/ui/switch";
+import { Segmented } from "@/components/ui/segmented";
 import { Badge } from "@/components/ui/badge";
 import { Portal } from "@/components/ui/portal";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
@@ -36,6 +37,8 @@ const customizerText = {
   font: tr("ฟอนต์", "Typeface"),
   statusColors: tr("สีสถานะ", "Status colours"),
   maskBlur: tr("เบลอฉากหลัง", "Mask blur"),
+  look: tr("ลุคธีม", "Look"),
+  glass: tr("พื้นผิวกระจก (Liquid glass)", "Liquid glass surfaces"),
   themePresets: tr("ชุดธีมสำเร็จรูป", "Theme presets"),
 };
 
@@ -43,7 +46,7 @@ export function ThemeCustomizerButton() {
   const [open, setOpen] = useState(false);
   // one hook call for the whole component: calling useTheme() inside a click
   // handler is an invalid hook call, which is why the swatches did nothing
-  const { primaryColor, presets, setPrimaryColor, resetPrimaryColor, setTokens } = useTheme();
+  const { primaryColor, presets, setPrimaryColor, resetPrimaryColor, setTokens, look, setLook, glass, setGlass } = useTheme();
   const [hexDraft, setHexDraft] = useState(primaryColor);
   useEffect(() => setHexDraft(primaryColor), [primaryColor]);
   const { l } = useLocale();
@@ -108,6 +111,26 @@ export function ThemeCustomizerButton() {
             </div>
 
             <div className="mt-5 space-y-5">
+              {/* Look + glass */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium text-text-secondary">{l(customizerText.look)}</span>
+                  <Segmented
+                    size="sm"
+                    value={look}
+                    onChange={(v) => setLook(v as "default" | "khomdap")}
+                    options={[
+                      { label: "KKUI", value: "default" },
+                      { label: "Khomdap", value: "khomdap" },
+                    ]}
+                  />
+                </div>
+                <label className="flex items-center gap-2 text-xs text-text-secondary">
+                  {l(customizerText.glass)}
+                  <Switch size="small" checked={glass} onChange={setGlass} aria-label={l(customizerText.glass)} />
+                </label>
+              </div>
+
               {/* Whole-look presets */}
               <div>
                 <div className="mb-2.5 text-xs font-medium text-text-secondary">{l(customizerText.themePresets)}</div>

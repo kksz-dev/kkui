@@ -8,7 +8,7 @@ export interface AnimatedBadgeProps extends React.HTMLAttributes<HTMLSpanElement
 }
 
 const colorMap = {
-  primary: "bg-primary text-white border-primary/20",
+  primary: "bg-primary text-primary-foreground border-primary/20",
   success: "bg-success text-white border-success/20",
   warning: "bg-warning text-white border-warning/20",
   error: "bg-error text-white border-error/20",

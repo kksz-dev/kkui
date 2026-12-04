@@ -575,6 +575,8 @@ export function Dropdown({
   /* ---- keyboard ---- */
   const popupKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
       setOpen(false, { source: "trigger" });
       return;
     }

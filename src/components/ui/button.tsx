@@ -115,7 +115,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   };
 
   const variantColorClasses: Record<string, string> = {
-    "solid-primary": "bg-primary text-white hover:bg-primary-hover active:bg-primary-active border-transparent shadow-[0_2px_0_rgba(5,145,255,0.1)]",
+    "solid-primary": "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active border-transparent shadow-[0_2px_0_rgba(5,145,255,0.1)]",
     "solid-default": "bg-bg-solid text-bg-container hover:bg-bg-solid-hover active:bg-bg-solid-active border-transparent",
     "solid-danger": "bg-error text-white hover:bg-error-hover active:bg-error-active border-transparent",
     "outlined-default": "border-border bg-bg-container text-text hover:border-primary-hover hover:text-primary-hover active:border-primary-active active:text-primary-active shadow-[0_2px_0_rgba(0,0,0,0.02)]",

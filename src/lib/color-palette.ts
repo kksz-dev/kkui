@@ -9,7 +9,7 @@ export interface ColorPreset {
 }
 
 export const PRESET_COLORS: ColorPreset[] = [
-  { name: { th: "Daybreak Blue (มาตรฐาน)", en: "Daybreak Blue (Default)" }, hex: "#1677ff" },
+  { name: { th: "Daybreak Blue (มาตรฐาน)", en: "Daybreak Blue (Default)" }, hex: "#146ae6" },
   { name: { th: "Geek Blue", en: "Geek Blue" }, hex: "#2f54eb" },
   { name: { th: "Golden Purple", en: "Golden Purple" }, hex: "#722ed1" },
   { name: { th: "Magenta", en: "Magenta" }, hex: "#eb2f96" },
@@ -169,6 +169,27 @@ export function generateTokensFromHex(baseHex: string): GeneratedTokens {
   };
 }
 
+const PRIMARY_VARS = [
+  "", "-hover", "-active", "-bg", "-bg-hover", "-border", "-border-hover", "-text", "-text-hover", "-text-active",
+].map((x) => `--kk-primary${x}`).concat(["--kk-link", "--kk-link-hover", "--kk-link-active", "--primary", "--ring", "--kk-on-primary"]);
+
+/** Remove every inline primary override so the stylesheet (or a `look-*` class) decides. */
+export function clearPrimaryColor() {
+  if (typeof document === "undefined") return;
+  for (const v of PRIMARY_VARS) document.documentElement.style.removeProperty(v);
+}
+
+/** Text colour for a solid fill: white unless white would fall below 4.5:1. */
+export function onColor(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return 1.05 / (L + 0.05) >= 4.5 ? "#ffffff" : "#1a1206";
+}
+
 export function applyPrimaryColor(hex: string, isDark = false) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
@@ -190,6 +211,7 @@ export function applyPrimaryColor(hex: string, isDark = false) {
     root.style.setProperty("--kk-link-active", tokens.darkPrimaryActive);
     root.style.setProperty("--primary", tokens.darkPrimary);
     root.style.setProperty("--ring", tokens.darkPrimary);
+    root.style.setProperty("--kk-on-primary", onColor(tokens.darkPrimary));
   } else {
     root.style.setProperty("--kk-primary", tokens.primary);
     root.style.setProperty("--kk-primary-hover", tokens.primaryHover);
@@ -206,5 +228,6 @@ export function applyPrimaryColor(hex: string, isDark = false) {
     root.style.setProperty("--kk-link-active", tokens.primaryActive);
     root.style.setProperty("--primary", tokens.primary);
     root.style.setProperty("--ring", tokens.primary);
+    root.style.setProperty("--kk-on-primary", onColor(tokens.primary));
   }
 }
