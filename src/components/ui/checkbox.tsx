@@ -102,7 +102,7 @@ function Checkbox({
           "kk-wave relative inline-flex size-4 shrink-0 items-center justify-center rounded-sm border transition-colors duration-mid ease-kk-in-out",
           "peer-focus-visible:ring-2 peer-focus-visible:ring-primary/20",
           isChecked || indeterminate
-            ? "border-primary bg-primary text-white"
+            ? "border-primary bg-primary text-primary-foreground"
             : "border-border bg-bg-container",
           !disabled && !isChecked && !indeterminate && "hover:border-primary",
           disabled && "cursor-not-allowed border-border bg-bg-container-disabled text-text-disabled opacity-60",

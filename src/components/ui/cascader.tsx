@@ -170,7 +170,7 @@ function CascaderCheckbox({ checked, indeterminate, disabled }: { checked: boole
       data-slot="cascader-checkbox"
       className={cn(
         "me-2 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-border bg-bg-container transition-colors duration-mid",
-        checked && !disabled && "border-primary bg-primary text-white",
+        checked && !disabled && "border-primary bg-primary text-primary-foreground",
         disabled && "cursor-not-allowed border-border bg-bg-container-disabled",
       )}
     >

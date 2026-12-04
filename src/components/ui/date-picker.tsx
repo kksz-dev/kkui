@@ -353,7 +353,7 @@ function DatePanel({
                     !isEdge && !isDisabled && "hover:bg-fill-secondary",
                     inRange && !isEdge && "text-primary",
                     isToday && !isEdge && "ring-1 ring-inset ring-primary font-semibold text-primary",
-                    isEdge && "bg-primary text-white shadow-sm hover:bg-primary",
+                    isEdge && "bg-primary text-primary-foreground shadow-sm hover:bg-primary",
                     isDisabled && "cursor-not-allowed text-text-disabled hover:bg-transparent",
                   )}
                 >
@@ -395,7 +395,7 @@ function DatePanel({
                 onClick={() => onSelect(weekStart)}
                 className={cn(
                   "grid w-full grid-cols-8 rounded-md transition-colors duration-fast",
-                  selected ? "bg-primary text-white" : "hover:bg-fill-tertiary",
+                  selected ? "bg-primary text-primary-foreground" : "hover:bg-fill-tertiary",
                   isDisabled && "cursor-not-allowed opacity-40",
                 )}
               >
@@ -437,7 +437,7 @@ function DatePanel({
             className={cn(
               cellBase,
               "hover:bg-fill-tertiary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >
@@ -463,7 +463,7 @@ function DatePanel({
             className={cn(
               cellBase,
               "h-12 hover:bg-fill-tertiary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >
@@ -492,7 +492,7 @@ function DatePanel({
               cellBase,
               "hover:bg-fill-tertiary",
               outside && "text-text-quaternary",
-              selected && "bg-primary text-white hover:bg-primary",
+              selected && "bg-primary text-primary-foreground hover:bg-primary",
               isDisabled && "cursor-not-allowed opacity-40",
             )}
           >

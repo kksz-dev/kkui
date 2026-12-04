@@ -525,7 +525,7 @@ function ToastCard({
                   item.action!.onClick();
                   dismiss(item.id);
                 }}
-                className="kk-press rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-white"
+                className="kk-press rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground"
               >
                 {item.action.label}
               </button>

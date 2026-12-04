@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link, NavLink } from "react-router-dom";
 import { Github, Moon, Search, Sun, Menu } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
@@ -21,12 +22,10 @@ export function SiteHeader({ onMenu }: { onMenu?: () => void }) {
   const { lang, toggle: toggleLang, l } = useLocale();
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-border-secondary bg-bg-container/85 backdrop-blur">
+    <header data-slot="app-bar" className="sticky top-0 z-40 h-14 border-b border-border-secondary bg-bg-container/85 backdrop-blur">
       <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-4 lg:px-6">
         {onMenu && (
-          <button type="button" aria-label={l(ui.menu)} onClick={onMenu} className="rounded-md p-2 text-text-secondary hover:bg-fill-tertiary lg:hidden">
-            <Menu className="size-5" />
-          </button>
+          <Button type="text" aria-label={l(ui.menu)} onClick={onMenu} icon={<Menu />} className="lg:hidden" />
         )}
         <Link to="/" className="flex items-center gap-2 font-semibold text-text-heading">
           <img src="/favicon.svg" alt="" className="size-8" />
@@ -56,20 +55,13 @@ export function SiteHeader({ onMenu }: { onMenu?: () => void }) {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1 md:ml-2">
-          <button type="button" aria-label="Search" onClick={() => setOpen(true)} className="rounded-md p-2 text-text-secondary hover:bg-fill-tertiary md:hidden">
-            <Search className="size-4" />
-          </button>
-          <button type="button" aria-label={l(ui.toggleLang)} title={l(ui.toggleLang)} onClick={toggleLang} className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-text-secondary hover:bg-fill-tertiary">
-            <Languages className="size-4" />
-            <span className="uppercase">{lang === "th" ? "TH" : "EN"}</span>
-          </button>
+          <Button type="text" aria-label="Search" onClick={() => setOpen(true)} icon={<Search />} className="md:hidden" />
+          <Button type="text" aria-label={l(ui.toggleLang)} title={l(ui.toggleLang)} onClick={toggleLang} icon={<Languages />}>
+            {lang === "th" ? "TH" : "EN"}
+          </Button>
           <ThemeCustomizerButton />
-          <button type="button" aria-label={l(ui.toggleTheme)} onClick={toggle} className="rounded-md p-2 text-text-secondary hover:bg-fill-tertiary">
-            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
-          <a href="https://github.com/kksz-dev/kkui" target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-md p-2 text-text-secondary hover:bg-fill-tertiary">
-            <Github className="size-4" />
-          </a>
+          <Button type="text" aria-label={l(ui.toggleTheme)} onClick={toggle} icon={theme === "dark" ? <Sun /> : <Moon />} />
+          <Button type="text" href="https://github.com/kksz-dev/kkui" target="_blank" rel="noreferrer" aria-label="GitHub" icon={<Github />} />
         </div>
       </div>
       <SearchDialog open={open} onOpenChange={setOpen} />

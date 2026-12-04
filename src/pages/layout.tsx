@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children?: ReactNode }) {
   // component & docs pages render their own header (with menu button)
   const hasOwnHeader = pathname.startsWith("/components") || pathname.startsWith("/docs");
   return (
-    <div className="min-h-screen bg-bg-container">
+    <div className="min-h-screen">
       {!hasOwnHeader && <SiteHeader />}
       {children}
     </div>

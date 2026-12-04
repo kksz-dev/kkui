@@ -300,7 +300,7 @@ export function Scheduler({
                   <span
                     className={cn(
                       "flex size-6 items-center justify-center rounded-full font-medium",
-                      key === todayKey ? "bg-primary font-bold text-white" : outside ? "text-text-quaternary" : "text-text",
+                      key === todayKey ? "bg-primary font-bold text-primary-foreground" : outside ? "text-text-quaternary" : "text-text",
                     )}
                   >
                     {cell.getDate()}
@@ -352,7 +352,7 @@ export function Scheduler({
                 <div
                   className={cn(
                     "mx-auto mt-0.5 flex size-6 items-center justify-center rounded-full text-xs font-medium",
-                    key === todayKey ? "bg-primary font-bold text-white" : "text-text",
+                    key === todayKey ? "bg-primary font-bold text-primary-foreground" : "text-text",
                   )}
                 >
                   {d.getDate()}
@@ -522,7 +522,7 @@ export function Scheduler({
                 onClick={() => setView(v)}
                 className={cn(
                   "rounded-md px-2.5 py-1 font-medium transition-colors",
-                  view === v ? "bg-primary text-white" : "text-text-secondary hover:text-text",
+                  view === v ? "bg-primary text-primary-foreground" : "text-text-secondary hover:text-text",
                 )}
               >
                 {locale.views[v]}

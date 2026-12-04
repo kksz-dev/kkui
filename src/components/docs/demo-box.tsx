@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, type ReactNode } from "react";
 import { Code2, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ export function DemoBox({ title, description, code, children, background, previe
   return (
     <section
       id={anchor}
+      data-slot="card"
       className="scroll-mt-20 overflow-hidden rounded-lg border border-border-secondary bg-bg-container transition-[border-color,box-shadow] duration-mid ease-kk-in-out hover:border-border hover:shadow-kk-tertiary"
     >
       <div className={cn("kk-scrollbar relative max-w-full overflow-x-auto p-6", background, previewClassName)}>
@@ -30,7 +32,7 @@ export function DemoBox({ title, description, code, children, background, previe
       <div className="relative border-t border-dashed border-border-secondary px-6 py-3">
         <a
           href={`#${anchor}`}
-          className="absolute -top-3 left-4 bg-bg-container px-1 text-sm font-medium text-text-heading hover:text-primary"
+          className="block text-sm font-medium text-text-heading hover:text-primary"
         >
           {title}
         </a>
@@ -42,20 +44,15 @@ export function DemoBox({ title, description, code, children, background, previe
       </div>
       <div className="flex items-center justify-center gap-1 border-t border-dashed border-border-secondary py-2">
         <CopyButton text={code} />
-        <button
-          type="button"
+        <Button
+          type="text"
+          size="sm"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="kk-press inline-flex size-7 items-center justify-center rounded-md text-text-tertiary transition-colors duration-mid hover:bg-fill-tertiary hover:text-text"
           aria-label={open ? l(ui.hideCode) : l(ui.showCode)}
           title={open ? l(ui.hideCode) : l(ui.showCode)}
-        >
-          {open ? (
-            <ChevronUp className="size-4 transition-transform duration-mid" />
-          ) : (
-            <Code2 className="size-4 transition-transform duration-mid" />
-          )}
-        </button>
+          icon={open ? <ChevronUp /> : <Code2 />}
+        />
       </div>
       {open && (
         <div className="animate-in fade-in slide-in-from-top-1 border-t border-dashed border-border-secondary duration-200">

@@ -63,7 +63,7 @@ function LayoutHeader({ className, style, ...props }: React.ComponentProps<"head
   return (
     <header
       data-slot="layout-header"
-      className={cn("flex h-16 shrink-0 items-center px-12 leading-[64px] text-white", className)}
+      className={cn("flex h-14 shrink-0 items-center px-12 leading-[56px] text-white", className)}
       style={{ background: LAYOUT_DARK_BG, ...style }}
       {...props}
     />
@@ -79,7 +79,7 @@ function LayoutContent({ className, ...props }: React.ComponentProps<"main">) {
 /* --------------------------------- Footer --------------------------------- */
 
 function LayoutFooter({ className, ...props }: React.ComponentProps<"footer">) {
-  return <footer data-slot="layout-footer" className={cn("shrink-0 bg-bg-layout px-12 py-6 text-sm text-text", className)} {...props} />;
+  return <footer data-slot="layout-footer" className={cn("min-h-14 shrink-0 bg-bg-layout px-12 py-4 text-sm text-text", className)} {...props} />;
 }
 
 /* ---------------------------------- Sider --------------------------------- */
