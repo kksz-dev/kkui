@@ -22,7 +22,7 @@ export function SiteHeader({ onMenu }: { onMenu?: () => void }) {
   const { lang, toggle: toggleLang, l } = useLocale();
   const [open, setOpen] = useState(false);
   return (
-    <header data-slot="app-bar" className="sticky top-0 z-40 h-14 border-b border-border-secondary bg-bg-container/85 backdrop-blur">
+    <header data-slot="site-header" className="sticky top-0 z-40 h-14 border-b border-border-secondary bg-bg-container/85 backdrop-blur">
       <div className="mx-auto flex h-full max-w-[1400px] items-center gap-4 px-4 lg:px-6">
         {onMenu && (
           <Button type="text" aria-label={l(ui.menu)} onClick={onMenu} icon={<Menu />} className="lg:hidden" />

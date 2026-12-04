@@ -5,6 +5,8 @@ import Basic from "./demos/basic";
 import basicCode from "./demos/basic.tsx?raw";
 import SizeStatus from "./demos/size-status";
 import sizeStatusCode from "./demos/size-status.tsx?raw";
+import Thai from "./demos/thai";
+import thaiCode from "./demos/thai.tsx?raw";
 import CreateDemo from "./demos/create";
 import createCode from "./demos/create.tsx?raw";
 
@@ -38,6 +40,16 @@ export default function Page() {
           description: tr("พิมพ์สิ่งที่ยังไม่มีในรายการแล้วเพิ่มได้ทันทีด้วย allowCreate", "allowCreate turns an unmatched query into a new option."),
           code: createCode,
           component: <CreateDemo />,
+          size: "compact",
+        },
+        {
+          title: tr("ค้นหาภาษาไทย", "Thai Search"),
+          description: tr(
+            "สระอำที่พิมพ์เป็น นิกคหิต + สระอา ก็ค้นเจอ และ Enter ระหว่างเรียบเรียงตัวอักษร (IME) จะไม่เลือกรายการ",
+            "Sara Am typed as nikhahit + sara aa still matches, and Enter during IME composition does not commit an option.",
+          ),
+          code: thaiCode,
+          component: <Thai />,
           size: "compact",
         },
       ]}

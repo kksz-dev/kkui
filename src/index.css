@@ -891,6 +891,7 @@
     /* bars: header, footer, sidebar, sider */
     html:not(.kk-solid) :is(
       [data-slot="app-bar"],
+      [data-slot="site-header"],
       [data-slot="layout-footer"],
       [data-slot="layout-sider"],
       [data-slot="app-sidebar"],
