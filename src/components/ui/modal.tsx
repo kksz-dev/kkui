@@ -164,7 +164,7 @@ export function Modal({
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && keyboard) onCancelRef.current?.(e as unknown as React.KeyboardEvent);
+      if (e.key === "Escape" && keyboard && !e.defaultPrevented) onCancelRef.current?.(e as unknown as React.KeyboardEvent);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

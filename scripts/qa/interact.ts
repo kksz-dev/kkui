@@ -744,6 +744,18 @@ const cases: Case[] = [
       return { ok: !text(trigger).includes("Thailand"), detail: text(trigger).slice(0, 24) };`,
   },
   {
+    name: "date picker opens with Enter and closes with Escape",
+    path: "/components/date-picker",
+    script: `
+      const trigger = $("[data-slot=date-picker]");
+      if (trigger.tabIndex !== 0) return { ok: false, detail: "trigger not focusable, tabIndex=" + trigger.tabIndex };
+      trigger.focus();
+      await key(trigger, "Enter", 450);
+      const opened = trigger.getAttribute("aria-expanded") === "true";
+      await key(trigger, "Escape", 350);
+      return { ok: opened && trigger.getAttribute("aria-expanded") === "false", detail: "opened=" + opened + " expanded=" + trigger.getAttribute("aria-expanded") };`,
+  },
+  {
     name: "combobox creates a value",
     path: "/components/combobox",
     script: `

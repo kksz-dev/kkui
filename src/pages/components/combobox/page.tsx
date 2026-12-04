@@ -66,6 +66,7 @@ export default function Page() {
             { property: "searchPlaceholder", description: "Popup search placeholder and accessible name", type: "string", default: "'Search…'" },
             { property: "emptyText", description: "Content shown when nothing matches", type: "ReactNode", default: "'No matches'" },
             { property: "disabled", description: "Disable the control", type: "boolean", default: "false" },
+            { property: "readOnly", description: "Show the value without letting the user open, change or clear it", type: "boolean", default: "false" },
             { property: "allowClear", description: "Show a clear control", type: "boolean", default: "false" },
             { property: "size", description: "Control size", type: "'sm' | 'md' | 'lg'", default: "'md'" },
             { property: "status", description: "Validation state", type: "'error' | 'warning'", default: "-" },

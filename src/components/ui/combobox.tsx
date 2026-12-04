@@ -31,6 +31,8 @@ export interface ComboboxProps
   searchPlaceholder?: string;
   emptyText?: React.ReactNode;
   disabled?: boolean;
+  /** Shows the value but cannot open, change or clear it (still focusable and submitted with the form). */
+  readOnly?: boolean;
   allowClear?: boolean;
   size?: "sm" | "md" | "lg";
   status?: "error" | "warning";
@@ -76,6 +78,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
     searchPlaceholder = "Search…",
     emptyText = "No matches",
     disabled = false,
+    readOnly = false,
     allowClear = false,
     size = "md",
     status,
@@ -303,13 +306,15 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
         aria-invalid={status === "error" || rest["aria-invalid"] || undefined}
         disabled={disabled}
         data-slot="combobox"
+        data-readonly={readOnly || undefined}
         onClick={(event) => {
           onClick?.(event);
-          if (!event.defaultPrevented && !disabled) setOpen((current) => !current);
+          if (!event.defaultPrevented && !disabled && !readOnly) setOpen((current) => !current);
         }}
         onKeyDown={(e) => {
           onTriggerKeyDown?.(e);
           if (e.defaultPrevented) return;
+          if (readOnly) return;
           if (!open && (e.key === "ArrowDown" || e.key === "Enter")) {
             e.preventDefault();
             setOpen(true);
@@ -327,6 +332,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
           status === "error" && "border-error hover:border-error-hover focus-visible:border-error focus-visible:ring-error/20",
           status === "warning" && "border-warning hover:border-warning-hover focus-visible:border-warning focus-visible:ring-warning/20",
           disabled && "cursor-not-allowed bg-bg-container-disabled text-text-disabled hover:border-border",
+          readOnly && !disabled && "cursor-default bg-fill-alter hover:border-border",
           className,
         )}
         style={style}
@@ -340,7 +346,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(funct
         </span>
 
         <span className="flex shrink-0 items-center gap-1 text-text-quaternary">
-          {allowClear && value && !disabled && (
+          {allowClear && value && !disabled && !readOnly && (
             <span
               data-slot="combobox-clear"
               role="button"

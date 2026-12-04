@@ -18,6 +18,7 @@ export default function SizeStatusDemo() {
       <Combobox status="warning" placeholder="Warning status" options={options} />
       <Combobox status="error" placeholder="Error status" options={options} />
       <Combobox disabled placeholder="Disabled combobox" options={options} value="bkk" />
+      <Combobox readOnly placeholder="Read-only combobox" options={options} value="bkk" />
     </div>
   );
 }

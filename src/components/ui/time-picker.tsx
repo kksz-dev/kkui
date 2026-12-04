@@ -645,6 +645,11 @@ export function TimePicker({
             applyTyped();
             setOpen(false);
           } else if (e.key === "Escape") {
+            // only consume Escape while the panel is open, so a Modal around the picker still closes on the next one
+            if (open) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
             setTyped(null);
             setOpen(false);
           }
@@ -903,6 +908,10 @@ export function TimeRangePicker({
     onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") applyTyped(index);
       else if (e.key === "Escape") {
+        if (open) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         setTyped([null, null]);
         setOpen(false);
       }
